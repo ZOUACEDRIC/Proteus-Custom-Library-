@@ -5,11 +5,18 @@ on:
     branches: [main]
   pull_request:
 
+# Validation only needs to read source files. Keep the token read-only.
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Do not leave the GitHub token in the local Git configuration.
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
